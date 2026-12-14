@@ -20,6 +20,10 @@ services:
     networks:
       - alexa-network
 
+    depends_on:
+      postgres:
+        condition: service_healthy
+
     healthcheck:
       test:
         - CMD
@@ -31,7 +35,38 @@ services:
       retries: 3
       start_period: 10s
 
+  postgres:
+    image: postgres:18
+    container_name: projeto-alexa-postgres
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "127.0.0.1:5435:5432"
+
+    volumes:
+      - alexa-postgres-data:/var/lib/postgresql
+
+    networks:
+      - alexa-network
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
 networks:
   alexa-network:
     name: projeto_alexa_network
     driver: bridge
+
+volumes:
+  alexa-postgres-data:
+    name: projeto_alexa_postgres_data
