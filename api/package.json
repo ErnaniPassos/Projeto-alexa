@@ -1,0 +1,39 @@
+{
+  "name": "alexa-noticias-api",
+  "version": "1.0.0",
+  "description": "API de resumo diário de notícias para Alexa",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "check": "node --check src/server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "pnpm lint && pnpm format:check"
+  },
+  "author": "Ernani Ferreira dos Passos",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0",
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-express-adapter": "^2.14.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": "24.24.0",
+    "pnpm": "10.33.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-import-x": "4.20.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3"
+  }
+}

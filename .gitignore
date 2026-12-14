@@ -1,0 +1,36 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Build
+dist/
+build/
+
+# Testes
+coverage/
+
+# Cache
+.cache/
+.eslintcache
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Certificados e chaves
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dados locais do Docker
+docker-data/

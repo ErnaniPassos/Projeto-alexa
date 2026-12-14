@@ -1,0 +1,19 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Arquivos gerados
+dist/
+build/
+coverage/
+
+# Arquivo de controle de dependências
+pnpm-lock.yaml
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Logs
+logs/
+*.log
