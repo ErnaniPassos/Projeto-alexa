@@ -3,6 +3,8 @@ import 'dotenv/config';
 import { ExpressAdapter } from 'ask-sdk-express-adapter';
 import express from 'express';
 
+import { createDailyBriefing } from './controllers/dailyBriefingController.js';
+import { authenticateBriefing } from './middlewares/authenticateBriefing.js';
 import skill from './skill.js';
 
 const app = express();
@@ -20,6 +22,13 @@ app.get('/health', (req, res) => {
 });
 
 app.post('/alexa', adapter.getRequestHandlers());
+
+app.post(
+  '/daily-briefings',
+  authenticateBriefing,
+  express.json({ limit: '32kb' }),
+  createDailyBriefing,
+);
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando na porta ${PORT}`);
