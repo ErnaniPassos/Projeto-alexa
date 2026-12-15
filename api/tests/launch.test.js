@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { briefingRepository } from '../src/services/dailyBriefingService.js';
 import skill from '../src/skill.js';
 
-test('Deve retornar a mensagem de abertura da Skill', async () => {
+async function invokeSkill() {
   const application = {
     applicationId: process.env.ALEXA_SKILL_ID,
   };
@@ -32,10 +33,38 @@ test('Deve retornar a mensagem de abertura da Skill', async () => {
     },
   });
 
-  const speech = response.response.outputSpeech.ssml;
+  assert.equal(response.response.shouldEndSession, true);
 
-  console.log(speech);
+  return response.response.outputSpeech.ssml;
+}
+
+test('Deve narrar o resumo disponível', async (t) => {
+  t.mock.method(briefingRepository, 'findUnique', async () => ({
+    content: 'Notícias de inteligência artificial.',
+  }));
+
+  const speech = await invokeSkill();
 
   assert.match(speech, /Olá, Ernani/);
-  assert.equal(response.response.shouldEndSession, true);
+  assert.match(speech, /Notícias de inteligência artificial/);
+});
+
+test('Deve informar quando não houver resumo', async (t) => {
+  t.mock.method(briefingRepository, 'findUnique', async () => null);
+
+  const speech = await invokeSkill();
+
+  assert.match(speech, /ainda não está disponível/);
+});
+
+test('Deve tratar falhas na consulta ao banco', async (t) => {
+  t.mock.method(briefingRepository, 'findUnique', async () => {
+    throw new Error('Falha simulada no banco');
+  });
+
+  t.mock.method(console, 'error', () => {});
+
+  const speech = await invokeSkill();
+
+  assert.match(speech, /dificuldade para consultar/);
 });
