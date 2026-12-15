@@ -1,26 +1,41 @@
-services:
-alexa-api:
-build:
-context: ../api
-dockerfile: Dockerfile
+# Dependências
 
-    container_name: alexa-noticias-api
+node_modules
+.pnpm-store
 
-    restart: unless-stopped
+# Variáveis de ambiente
 
-    env_file:
-      - ../api/.env
+.env
+.env.*
+!.env.example
 
-    ports:
-      - "127.0.0.1:3336:3336"
+# Controle de versão
 
-    healthcheck:
-      test:
-        - CMD
-        - node
-        - -e
-        - "fetch('http://localhost:3336/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
+.git
+.gitignore
+
+# Editores
+
+.vscode
+.idea
+
+# Ferramentas de IA
+
+.agents
+.claude
+.windsurf
+skills-lock.json
+
+# Prisma Client gerado localmente
+
+src/generated/prisma
+
+# Logs e testes
+
+*.log
+coverage
+tests
+
+# Documentação
+
+README.md
