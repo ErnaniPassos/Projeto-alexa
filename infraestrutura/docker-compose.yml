@@ -19,6 +19,7 @@ services:
 
     networks:
       - alexa-network
+      - alexa-integracao
 
     depends_on:
       postgres:
@@ -66,6 +67,10 @@ networks:
   alexa-network:
     name: projeto_alexa_network
     driver: bridge
+
+  alexa-integracao:
+    name: projeto_alexa_integracao
+    external: true
 
 volumes:
   alexa-postgres-data:
