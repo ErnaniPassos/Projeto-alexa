@@ -38,15 +38,16 @@ async function invokeSkill() {
   return response.response.outputSpeech.ssml;
 }
 
-test('Deve narrar o resumo disponível', async (t) => {
+test('Deve narrar o resumo com saudação dinâmica', async (t) => {
   t.mock.method(briefingRepository, 'findUnique', async () => ({
     content: 'Notícias de inteligência artificial.',
   }));
 
   const speech = await invokeSkill();
 
-  assert.match(speech, /Olá, Ernani/);
+  assert.match(speech, /Bom dia!|Boa tarde!|Boa noite!/);
   assert.match(speech, /Notícias de inteligência artificial/);
+  assert.doesNotMatch(speech, /Ernani/);
 });
 
 test('Deve informar quando não houver resumo', async (t) => {
@@ -67,4 +68,17 @@ test('Deve tratar falhas na consulta ao banco', async (t) => {
   const speech = await invokeSkill();
 
   assert.match(speech, /dificuldade para consultar/);
+});
+
+test('Deve incluir despedida conforme o horário', async (t) => {
+  t.mock.method(briefingRepository, 'findUnique', async () => ({
+    content: 'Resumo de notícias disponível.',
+  }));
+
+  const speech = await invokeSkill();
+
+  assert.match(
+    speech,
+    /Tenha um excelente dia|Tenha uma excelente tarde|Tenha uma ótima noite/,
+  );
 });

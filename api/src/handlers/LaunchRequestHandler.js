@@ -1,6 +1,15 @@
 import Alexa from 'ask-sdk-core';
 
 import { getTodayBriefing } from '../services/dailyBriefingService.js';
+import { getGreeting } from '../services/greetingService.js';
+import { getUserFirstName } from '../services/userProfileService.js';
+
+function escapeSpeech(text) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
 
 const LaunchRequestHandler = {
   canHandle(handlerInput) {
@@ -10,27 +19,29 @@ const LaunchRequestHandler = {
   },
 
   async handle(handlerInput) {
+    const { greeting, farewell } = getGreeting();
+    const firstName = await getUserFirstName(handlerInput);
+
+    const welcome = firstName
+      ? `${greeting}, ${escapeSpeech(firstName)}!`
+      : `${greeting}!`;
+
     let speechText;
 
     try {
       const briefing = await getTodayBriefing();
 
       if (briefing?.content?.trim()) {
-        const content = briefing.content
-          .replaceAll('&', '&amp;')
-          .replaceAll('<', '&lt;')
-          .replaceAll('>', '&gt;');
+        const content = escapeSpeech(briefing.content.trim());
 
-        speechText = `Olá, Ernani! Aqui está o seu resumo de notícias de hoje. ${content}`;
+        speechText = `${welcome} ${content} ${farewell}`;
       } else {
-        speechText =
-          'Olá, Ernani! O resumo de notícias de hoje ainda não está disponível. Tente novamente mais tarde.';
+        speechText = `${welcome} O resumo de notícias de hoje ainda não está disponível. Tente novamente mais tarde.`;
       }
     } catch (error) {
       console.error('Erro ao consultar o resumo de notícias:', error);
 
-      speechText =
-        'Olá, Ernani! Encontrei uma dificuldade para consultar suas notícias. Tente novamente em alguns instantes.';
+      speechText = `${welcome} Encontrei uma dificuldade para consultar suas notícias. Tente novamente em alguns instantes.`;
     }
 
     return handlerInput.responseBuilder

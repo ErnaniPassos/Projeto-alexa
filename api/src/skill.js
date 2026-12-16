@@ -12,6 +12,7 @@ if (!skillId) {
 
 const skill = Alexa.SkillBuilders.custom()
   .withSkillId(skillId)
+  .withApiClient(new Alexa.DefaultApiClient())
   .addRequestHandlers(LaunchRequestHandler)
   .create();
 
